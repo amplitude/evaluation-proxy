@@ -75,7 +75,7 @@ internal class ProjectProxy(
         if (deploymentKey.isNullOrEmpty()) {
             return EvaluationProxyResponse.error(HttpStatusCode.Unauthorized, "Invalid deployment")
         }
-        val result = deploymentStorage.getAllFlags(deploymentKey).values.toList()
+        val result = deploymentStorage.getAllFlagsCached(deploymentKey).values.toList()
         return EvaluationProxyResponse.error(HttpStatusCode.OK, json.encodeToString(result))
     }
 
@@ -167,7 +167,7 @@ internal class ProjectProxy(
         tracksAssignment: Boolean = true,
     ): Map<String, EvaluationVariant> {
         // Get flag configs for the deployment from storage and topo sort.
-        val storageFlags = deploymentStorage.getAllFlags(deploymentKey)
+        val storageFlags = deploymentStorage.getAllFlagsCached(deploymentKey)
         if (storageFlags.isEmpty()) {
             return mapOf()
         }
